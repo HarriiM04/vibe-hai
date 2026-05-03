@@ -9,10 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # New Step: Convert repository name to lowercase
       - name: Set lower case repo name
-        run: |
-          echo "REPO_LOWER=${GITHUB_REPOSITORY,,}" >> ${GITHUB_ENV}
+        run: echo "REPO_LOWER=${GITHUB_REPOSITORY,,}" >> ${GITHUB_ENV}
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v3
@@ -26,7 +24,6 @@ jobs:
         with:
           context: .
           push: true
-          # Use the new lowercase variable here
           tags: ghcr.io/${{ env.REPO_LOWER }}:latest
 
   deploy:
@@ -40,14 +37,8 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            # Install docker if not present
-            sudo apt-get update
-            sudo apt-get install -y docker.io
-            # Login to GitHub Registry
-            echo ${{ secrets.GITHUB_TOKEN }} | sudo docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            # Stop old container
+            echo ${{ secrets.CR_PAT }} | sudo docker login ghcr.io -u ${{ github.actor }} --password-stdin
             sudo docker stop vibe-app || true
             sudo docker rm vibe-app || true
-            # Pull new image and run
-            sudo docker pull ghcr.io/${{ github.repository }}:latest
-            sudo docker run -d --name vibe-app -p 80:3000 ghcr.io/${{ github.repository }}:latest
+            sudo docker pull ghcr.io/harriim04/vibe-hai:latest
+            sudo docker run -d --name vibe-app -p 80:3000 ghcr.io/harriim04/vibe-hai:latest
