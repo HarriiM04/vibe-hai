@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { templates } from '@/data/templates'
 import TemplateCard from '@/components/TemplateCard'
 
@@ -50,11 +49,8 @@ export default function HomePage() {
         ))}
       </div>
 
-      <footer className="mt-10 text-white/20 text-xs text-center flex flex-col gap-2">
-        <p>basshai.in — No sign-up. Totally free.</p>
-        <Link href="/about" className="hover:text-white/40 underline decoration-white/10 underline-offset-4">
-          About Us
-        </Link>
+      <footer className="mt-10 text-white/20 text-xs text-center">
+        basshai.in — No sign-up. Totally free.
       </footer>
     </main>
   )
