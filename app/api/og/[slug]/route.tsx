@@ -2,9 +2,6 @@ import { getMeme } from '@/lib/store'
 import { getTemplate } from '@/data/templates'
 import { ImageResponse } from 'next/og'
 
-// Works on Vercel Edge AND self-hosted Node.js
-export const runtime = 'edge'
-
 interface Params {
   params: Promise<{ slug: string }>
 }

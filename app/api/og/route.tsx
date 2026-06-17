@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { getTemplate } from '@/data/templates'
 
-export const runtime = 'edge'
-
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const t = searchParams.get('t') ?? 'funny'

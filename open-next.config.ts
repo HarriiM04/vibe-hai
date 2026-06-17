@@ -1,9 +1,3 @@
-const config = {
-  buildDir: '.open-next',
-  experimental: {
-    disableIncrementalStaticRevalidation: false,
-    disableTagRevalidation: false,
-  },
-} as const;
+import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-export default config;
+export default defineCloudflareConfig();
