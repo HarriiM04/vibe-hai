@@ -8,5 +8,8 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "build": {
+    "command": "npm run build && npx opennextjs-cloudflare build"
   }
 }
