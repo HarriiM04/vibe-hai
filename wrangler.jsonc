@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/platform/deployments/build-configuration/",
+  "name": "vibe-hai",
+  "type": "service",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-17",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "production": {}
+  },
+  "r2_buckets": [],
+  "d1_databases": [],
+  "kv_namespaces": [],
+  "analytics_engine_datasets": [],
+  "services": []
+}
