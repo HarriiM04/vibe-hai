@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Basshai (`vibe-hai`) — Shareable Animated Meme & Dynamic OG Card App
 
-## Getting Started --
+Basshai is a **Next.js 16** web application deployed on **Cloudflare Workers** via **OpenNext** (`@opennextjs/cloudflare`) that lets users pick animated Lottie templates, customize captions, generate short shareable links (`/view/[slug]`), and automatically render personalized `1200x630` Open Graph preview images with **Satori** (`next/og`) for WhatsApp and social sharing.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Curated Lottie Templates:** Interactive animated templates (Funny, Birthday, Love, and more) rendered with `@lottiefiles/dotlottie-web`.
+- **One-Tap Custom Links:** Generates short 8-character slugs via `nanoid` (`POST /api/create`) for instant sharing.
+- **Dynamic OG Image Rendering:** Generates custom `1200x630` Open Graph preview cards at `/api/og/[slug]` using `ImageResponse` + Satori so shared WhatsApp links show personalized name, message, and mood badges.
+- **Edge Deployment on Cloudflare Workers:** Configured with `open-next.config.ts` and `wrangler.jsonc` for Wrangler 4 deployment with static asset bindings.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js `16.2.6`, React 19, TypeScript, Tailwind CSS v4
+- **Edge Runtime:** OpenNext (`@opennextjs/cloudflare`), Cloudflare Workers (`wrangler` v4)
+- **Media & Cards:** `@lottiefiles/dotlottie-web`, `satori` / `next/og`, `nanoid`
+
+---
+
+## Project Structure
+
+```text
+vibe-hai/
+├── app/
+│   ├── api/
+│   │   ├── create/route.tsx     # Creates a meme slug from templateId, name & message
+│   │   ├── og/route.tsx         # Default OG image endpoint
+│   │   ├── og/[slug]/route.tsx  # Dynamic 1200x630 OG card per slug
+│   │   └── view/[slug]/route.tsx# JSON view endpoint for meme data
+│   ├── create/[id]/page.tsx     # Template customization page
+│   ├── view/[slug]/page.tsx     # Shareable recipient view page
+│   └── page.tsx                 # Template gallery homepage
+├── components/                  # GeneratorForm, LottiePlayer, ShareButton, TemplateCard
+├── data/templates.ts            # Animated template definitions & preset captions
+├── lib/store.ts                 # Slug generator & in-memory store (MVP)
+├── open-next.config.ts          # OpenNext Cloudflare adapter config
+└── wrangler.jsonc               # Cloudflare Workers & assets configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Local Development
 
-## Learn More
+```bash
+git clone https://github.com/HarriiM04/vibe-hai.git
+cd vibe-hai
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+*(Optional)* Set `NEXT_PUBLIC_BASE_URL` if deploying behind a custom domain for canonical share links.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Deploy to Cloudflare Workers
 
-## Deploy on Vercel
+```bash
+npm run deploy
+# Runs: npm run build && npx opennextjs-cloudflare build && wrangler deploy
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Note:** `lib/store.ts` currently uses an in-memory `Map` for MVP simplicity; swap in Cloudflare KV, D1, or Redis for persistent multi-isolate storage in production.
